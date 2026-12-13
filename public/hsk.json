@@ -3,166 +3,294 @@
   [
    "我",
    "wǒ",
-   "tôi"
+   "tôi",
+   "我是学生。",
+   "wǒ shì xuésheng.",
+   "Tôi là học sinh.",
+   "Bài 1: Chào hỏi"
   ],
   [
    "你",
    "nǐ",
-   "bạn"
+   "bạn",
+   "你好吗？",
+   "nǐ hǎo ma?",
+   "Bạn khỏe không?",
+   "Bài 1: Chào hỏi"
   ],
   [
    "他",
    "tā",
-   "anh ấy"
+   "anh ấy",
+   "他是我的朋友。",
+   "tā shì wǒ de péngyou.",
+   "Anh ấy là bạn của tôi.",
+   "Bài 1: Chào hỏi"
   ],
   [
    "好",
    "hǎo",
-   "tốt"
+   "tốt",
+   "这个苹果很好吃。",
+   "zhège píngguǒ hěn hǎochī.",
+   "Quả táo này rất ngon.",
+   "Bài 1: Chào hỏi"
   ],
   [
    "人",
    "rén",
-   "người"
+   "người",
+   "那个人是老师。",
+   "nàge rén shì lǎoshī.",
+   "Người đó là giáo viên.",
+   "Bài 2: Con người"
   ],
   [
    "大",
    "dà",
-   "to"
+   "to",
+   "我家很大。",
+   "wǒ jiā hěn dà.",
+   "Nhà tôi rất rộng.",
+   "Bài 3: Sinh hoạt hằng ngày"
   ],
   [
    "小",
    "xiǎo",
-   "nhỏ"
+   "nhỏ",
+   "这个杯子很小。",
+   "zhège bēizi hěn xiǎo.",
+   "Cái cốc này rất nhỏ.",
+   "Bài 3: Sinh hoạt hằng ngày"
   ],
   [
    "水",
    "shuǐ",
-   "nước"
+   "nước",
+   "我想喝水。",
+   "wǒ xiǎng hē shuǐ.",
+   "Tôi muốn uống nước.",
+   "Bài 3: Sinh hoạt hằng ngày"
   ],
   [
    "吃",
    "chī",
-   "ăn"
+   "ăn",
+   "我们一起吃饭。",
+   "wǒmen yìqǐ chīfàn.",
+   "Chúng ta cùng ăn cơm.",
+   "Bài 3: Sinh hoạt hằng ngày"
   ],
   [
    "学习",
    "xuéxí",
-   "học tập"
+   "học tập",
+   "我在学校学习汉语。",
+   "wǒ zài xuéxiào xuéxí hànyǔ.",
+   "Tôi học tiếng Trung ở trường.",
+   "Bài 3: Sinh hoạt hằng ngày"
   ],
   [
    "老师",
    "lǎoshī",
-   "giáo viên"
+   "giáo viên",
+   "老师在教室里。",
+   "lǎoshī zài jiàoshì lǐ.",
+   "Giáo viên ở trong lớp học.",
+   "Bài 2: Con người"
   ],
   [
    "朋友",
    "péngyou",
-   "bạn bè"
+   "bạn bè",
+   "我的朋友住在北京。",
+   "wǒ de péngyou zhù zài Běijīng.",
+   "Bạn tôi sống ở Bắc Kinh.",
+   "Bài 2: Con người"
   ]
  ],
  "HSK 2": [
   [
    "时间",
    "shíjiān",
-   "thời gian"
+   "thời gian",
+   "现在没有时间。",
+   "xiànzài méiyǒu shíjiān.",
+   "Bây giờ không có thời gian.",
+   "Bài 1: Thời gian và công việc"
   ],
   [
    "工作",
    "gōngzuò",
-   "công việc"
+   "công việc",
+   "我每天八点开始工作。",
+   "wǒ měitiān bā diǎn kāishǐ gōngzuò.",
+   "Mỗi ngày tôi bắt đầu làm việc lúc tám giờ.",
+   "Bài 1: Thời gian và công việc"
   ],
   [
    "身体",
    "shēntǐ",
-   "cơ thể"
+   "cơ thể",
+   "他的身体很健康。",
+   "tā de shēntǐ hěn jiànkāng.",
+   "Sức khỏe của anh ấy rất tốt.",
+   "Bài 2: Cuộc sống hằng ngày"
   ],
   [
    "旅游",
    "lǚyóu",
-   "du lịch"
+   "du lịch",
+   "我们暑假去中国旅游。",
+   "wǒmen shǔjià qù Zhōngguó lǚyóu.",
+   "Kỳ nghỉ hè chúng tôi đi du lịch Trung Quốc.",
+   "Bài 2: Cuộc sống hằng ngày"
   ],
   [
    "准备",
    "zhǔnbèi",
-   "chuẩn bị"
+   "chuẩn bị",
+   "我准备好了。",
+   "wǒ zhǔnbèi hǎo le.",
+   "Tôi chuẩn bị xong rồi.",
+   "Bài 1: Thời gian và công việc"
   ],
   [
    "开始",
    "kāishǐ",
-   "bắt đầu"
+   "bắt đầu",
+   "电影九点开始。",
+   "diànyǐng jiǔ diǎn kāishǐ.",
+   "Bộ phim bắt đầu lúc chín giờ.",
+   "Bài 1: Thời gian và công việc"
   ],
   [
    "帮助",
    "bāngzhù",
-   "giúp đỡ"
+   "giúp đỡ",
+   "谢谢你帮助我。",
+   "xièxie nǐ bāngzhù wǒ.",
+   "Cảm ơn bạn đã giúp tôi.",
+   "Bài 2: Cuộc sống hằng ngày"
   ],
   [
    "便宜",
    "piányi",
-   "rẻ"
+   "rẻ",
+   "这家商店的水果很便宜。",
+   "zhè jiā shāngdiàn de shuǐguǒ hěn piányi.",
+   "Trái cây ở cửa hàng này rất rẻ.",
+   "Bài 2: Cuộc sống hằng ngày"
   ],
   [
    "快乐",
    "kuàilè",
-   "vui vẻ"
+   "vui vẻ",
+   "祝你生日快乐！",
+   "zhù nǐ shēngrì kuàilè!",
+   "Chúc bạn sinh nhật vui vẻ!",
+   "Bài 2: Cuộc sống hằng ngày"
   ],
   [
    "运动",
    "yùndòng",
-   "vận động"
+   "vận động",
+   "我每天早上运动。",
+   "wǒ měitiān zǎoshang yùndòng.",
+   "Mỗi sáng tôi đều tập thể dục.",
+   "Bài 2: Cuộc sống hằng ngày"
   ]
  ],
  "HSK 3": [
   [
    "环境",
    "huánjìng",
-   "môi trường"
+   "môi trường",
+   "我们要保护环境。",
+   "wǒmen yào bǎohù huánjìng.",
+   "Chúng ta cần bảo vệ môi trường.",
+   "Bài 1: Môi trường và thói quen"
   ],
   [
    "习惯",
    "xíguàn",
-   "thói quen"
+   "thói quen",
+   "早睡是好习惯。",
+   "zǎo shuì shì hǎo xíguàn.",
+   "Ngủ sớm là một thói quen tốt.",
+   "Bài 1: Môi trường và thói quen"
   ],
   [
    "机会",
    "jīhuì",
-   "cơ hội"
+   "cơ hội",
+   "这是一个好机会。",
+   "zhè shì yí ge hǎo jīhuì.",
+   "Đây là một cơ hội tốt.",
+   "Bài 2: Quyết định và quan điểm"
   ],
   [
    "决定",
    "juédìng",
-   "quyết định"
+   "quyết định",
+   "我决定明天出发。",
+   "wǒ juédìng míngtiān chūfā.",
+   "Tôi quyết định ngày mai khởi hành.",
+   "Bài 2: Quyết định và quan điểm"
   ],
   [
    "重要",
    "zhòngyào",
-   "quan trọng"
+   "quan trọng",
+   "健康比工作更重要。",
+   "jiànkāng bǐ gōngzuò gèng zhòngyào.",
+   "Sức khỏe quan trọng hơn công việc.",
+   "Bài 1: Môi trường và thói quen"
   ],
   [
    "简单",
    "jiǎndān",
-   "đơn giản"
+   "đơn giản",
+   "这个问题很简单。",
+   "zhège wèntí hěn jiǎndān.",
+   "Câu hỏi này rất đơn giản.",
+   "Bài 1: Môi trường và thói quen"
   ],
   [
    "历史",
    "lìshǐ",
-   "lịch sử"
+   "lịch sử",
+   "我喜欢学习中国历史。",
+   "wǒ xǐhuan xuéxí Zhōngguó lìshǐ.",
+   "Tôi thích tìm hiểu lịch sử Trung Quốc.",
+   "Bài 1: Môi trường và thói quen"
   ],
   [
    "经常",
    "jīngcháng",
-   "thường xuyên"
+   "thường xuyên",
+   "他经常坐地铁上班。",
+   "tā jīngcháng zuò dìtiě shàngbān.",
+   "Anh ấy thường đi tàu điện ngầm đến chỗ làm.",
+   "Bài 2: Quyết định và quan điểm"
   ],
   [
    "认为",
    "rènwéi",
-   "cho rằng"
+   "cho rằng",
+   "我认为这个办法很好。",
+   "wǒ rènwéi zhège bànfǎ hěn hǎo.",
+   "Tôi cho rằng cách này rất tốt.",
+   "Bài 2: Quyết định và quan điểm"
   ],
   [
    "满意",
    "mǎnyì",
-   "hài lòng"
+   "hài lòng",
+   "老师对我的答案很满意。",
+   "lǎoshī duì wǒ de dá'àn hěn mǎnyì.",
+   "Giáo viên rất hài lòng với câu trả lời của tôi.",
+   "Bài 2: Quyết định và quan điểm"
   ]
  ]
 }

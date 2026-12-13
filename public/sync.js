@@ -1,5 +1,5 @@
 const accountSyncController = (() => {
-  const LOCAL_DATA_KEYS = ['tiengtrung.words','tt.dead','tt.log','tt.goal'];
+  const LOCAL_DATA_KEYS = ['tiengtrung.words','tt.dead','tt.log','tt.goal','tt.topics','tt.topicDeleted','tt.topicUpdated','tt.lessons','tt.lessonDeleted','tt.lessonUpdated'];
   const OFFLINE_MESSAGE = 'Không có kết nối mạng, dữ liệu vẫn được lưu an toàn trên máy.';
   let client = null, configMessage = '', currentSession = null;
   let syncTimer = 0, syncInProgress = null, authRequestInProgress = false;
@@ -140,7 +140,8 @@ const accountSyncController = (() => {
 
       const {error:writeError} = await client.from('vaults').upsert({
         user_id: userId,
-        data: {words, dead, log, goal}
+        data: {words, dead, log, goal, topics:allTopicNames(), topicDeleted, topicUpdated,
+          lessons:allLessonRecords(), lessonDeleted, lessonUpdated}
       }, {onConflict:'user_id'});
       if (writeError) throw writeError;
 
@@ -308,6 +309,12 @@ const accountSyncController = (() => {
     dead = {};
     log = {};
     goal = 20;
+    customTopics = [];
+    customLessons = [];
+    topicDeleted = {};
+    topicUpdated = {};
+    lessonDeleted = {};
+    lessonUpdated = {};
     render();
     refresh();
     return removed;

@@ -1,4 +1,4 @@
-const CACHE = 'tiengtrung-v2';
+const CACHE = 'tiengtrung-v3';
 const SHELL = ['./','style.css','config.js','app.js','features.js','sync.js','hsk.json','manifest.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(async c => {
   await c.addAll(SHELL);

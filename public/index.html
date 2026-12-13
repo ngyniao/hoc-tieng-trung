@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Vở Tập Viết Tiếng Trung</title>
@@ -36,7 +37,10 @@
         <input id="search" class="topic-search" placeholder="Tìm chủ đề hoặc chữ Hán, pinyin, nghĩa">
         <button type="button" id="searchClear" class="search-clear" aria-label="Xóa tìm kiếm" hidden>✕</button>
       </div>
-      <h2 class="section-heading">Chủ đề / Bài học</h2>
+      <div class="section-heading-row">
+        <h2 class="section-heading">Chủ đề / Bài học</h2>
+        <button type="button" id="topicCreate">＋ Thêm chủ đề</button>
+      </div>
       <div id="topicCards" class="topic-grid"></div>
       <p id="topicHomeEmpty" class="mute" hidden></p>
     </div>
@@ -46,14 +50,35 @@
     <div class="topic-detail-heading">
       <h2 id="topicTitle"></h2>
       <span id="topicCount" class="mute"></span>
+      <div class="topic-manage-actions">
+        <button type="button" id="topicDetailEdit">✏️ Sửa</button>
+        <button type="button" id="topicDetailDelete" class="danger">🗑️ Xóa</button>
+      </div>
     </div>
     <div class="row topic-detail-tools">
       <select id="mode" aria-label="Kiểu luyện"><option value="write">Tập viết</option><option value="listen">Nghe rồi viết</option><option value="flash">Flashcard</option><option value="choice">Trắc nghiệm nghĩa</option><option value="pinyin">Gõ pinyin</option><option value="speaking">Luyện nói</option></select>
-      <button class="primary" id="topicLearn">Học chủ đề này</button>
-      <button id="topicDetailAdd">＋ Thêm từ</button>
-      <button id="topicDetailImport">Nhập Excel</button>
+      <button class="primary" id="topicLearn">Học cả chủ đề</button>
+      <button id="lessonCreate">＋ Thêm bài học</button>
     </div>
-    <input id="detailSearch" class="topic-search" placeholder="Tìm chữ Hán, pinyin, nghĩa trong chủ đề này">
+    <input id="lessonSearch" class="topic-search" placeholder="Tìm bài học hoặc từ vựng trong chủ đề này">
+    <div id="lessonCards" class="lesson-grid"></div>
+    <p id="lessonListEmpty" class="mute" hidden></p>
+  </div>
+
+  <div id="lessonDetail" data-topic="" data-lesson="" data-common="false" hidden>
+    <div class="row topic-detail-back"><button id="lessonBack">← Quay lại danh sách bài học</button></div>
+    <p class="lesson-breadcrumb"><span>Chủ đề</span> › <span id="lessonBreadcrumbTopic"></span> › <span id="lessonBreadcrumbName"></span></p>
+    <div class="topic-detail-heading">
+      <h2 id="lessonTitle"></h2>
+      <span id="lessonCount" class="mute"></span>
+    </div>
+    <div class="row topic-detail-tools">
+      <select id="lessonMode" aria-label="Kiểu luyện"><option value="write">Tập viết</option><option value="listen">Nghe rồi viết</option><option value="flash">Flashcard</option><option value="choice">Trắc nghiệm nghĩa</option><option value="pinyin">Gõ pinyin</option><option value="speaking">Luyện nói</option></select>
+      <button class="primary" id="lessonLearn">Học bài này</button>
+      <button id="lessonAdd">＋ Thêm từ</button>
+      <button id="lessonImport">Nhập Excel</button>
+    </div>
+    <input id="lessonWordSearch" class="topic-search" placeholder="Tìm chữ Hán, pinyin, nghĩa trong bài học này">
     <ul id="words"></ul>
     <p id="detailEmpty" class="mute" hidden></p>
   </div>
@@ -79,6 +104,55 @@
 <section id="practice" hidden><div class="row"><button id="quit">Thoát</button><span id="pprog" class="mute"></span></div><div id="card" style="text-align:center"></div></section>
 </main>
 <dialog id="info"><div id="ibody"></div><form method="dialog"><button>Đóng</button></form></dialog>
+
+<dialog id="topicEditorDialog" aria-labelledby="topicEditorTitle">
+  <form id="topicEditorForm">
+    <h2 id="topicEditorTitle">Thêm chủ đề</h2>
+    <label for="topicEditorName">Tên chủ đề</label>
+    <input id="topicEditorName" name="topic" maxlength="100" required autocomplete="off">
+    <p id="topicEditorError" class="topic-dialog-error" role="alert"></p>
+    <div class="row topic-dialog-actions">
+      <button type="submit" class="primary">Lưu chủ đề</button>
+      <button type="button" id="topicEditorCancel">Hủy</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="topicDeleteDialog" aria-labelledby="topicDeleteTitle">
+  <h2 id="topicDeleteTitle">Xóa chủ đề</h2>
+  <p id="topicDeleteMessage"></p>
+  <div id="topicTransferArea">
+    <label for="topicTransferTarget">Chuyển từ sang chủ đề</label>
+    <select id="topicTransferTarget"></select>
+    <button type="button" id="topicTransferConfirm" class="primary">Chuyển từ và xóa chủ đề</button>
+  </div>
+  <p id="topicTransferUnavailable" class="mute" hidden>Hãy tạo một chủ đề khác trước để chuyển từ sang đó.</p>
+  <button type="button" id="topicDeleteAll" class="danger">Xóa chủ đề và toàn bộ từ</button>
+  <button type="button" id="topicDeleteCancel">Hủy</button>
+</dialog>
+
+<dialog id="lessonEditorDialog" aria-labelledby="lessonEditorTitle">
+  <form id="lessonEditorForm">
+    <h2 id="lessonEditorTitle">Thêm bài học</h2>
+    <label for="lessonEditorName">Tên bài học</label>
+    <input id="lessonEditorName" name="lesson" maxlength="100" required autocomplete="off">
+    <p id="lessonEditorError" class="topic-dialog-error" role="alert"></p>
+    <div class="row topic-dialog-actions">
+      <button type="submit" class="primary">Lưu bài học</button>
+      <button type="button" id="lessonEditorCancel">Hủy</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="lessonDeleteDialog" aria-labelledby="lessonDeleteTitle">
+  <h2 id="lessonDeleteTitle">Xóa bài học</h2>
+  <p id="lessonDeleteMessage"></p>
+  <label for="lessonTransferTarget">Chuyển từ sang</label>
+  <select id="lessonTransferTarget"></select>
+  <button type="button" id="lessonTransferConfirm" class="primary">Chuyển từ và xóa bài học</button>
+  <button type="button" id="lessonDeleteAll" class="danger">Xóa bài học và toàn bộ từ</button>
+  <button type="button" id="lessonDeleteCancel">Hủy</button>
+</dialog>
 
 <dialog id="accountDialog" aria-labelledby="accountTitle">
   <div class="account-header">
@@ -142,6 +216,18 @@
     </div>
     <p id="excelImportTopicStatus" class="excel-import-status" role="status" aria-live="polite"></p>
   </div>
+  <div class="excel-import-field">
+    <label for="excelImportLessonToggle">Bài học</label>
+    <div class="excel-import-topic-picker">
+      <button type="button" id="excelImportLessonToggle" class="excel-import-topic-toggle" aria-expanded="false" aria-controls="excelImportLessonMenu">Từ vựng chung (Chưa phân bài)</button>
+      <div id="excelImportLessonMenu" class="excel-import-topic-menu" hidden>
+        <input id="excelImportLessonSearch" type="search" placeholder="Tìm hoặc nhập bài học mới" autocomplete="off" aria-label="Tìm bài học">
+        <div id="excelImportLessonOptions" class="excel-import-topic-options" role="listbox" aria-label="Bài học hiện có"></div>
+        <button type="button" id="excelImportLessonAdd" class="excel-import-topic-add" hidden></button>
+      </div>
+    </div>
+    <p id="excelImportLessonStatus" class="excel-import-status" role="status" aria-live="polite"></p>
+  </div>
   <div class="row excel-import-actions">
     <button type="button" id="excelImportTemplate">Tải file mẫu</button>
     <button type="button" class="primary" id="excelImportChoose">Nhập file Excel</button>
@@ -165,10 +251,25 @@
       </div>
       <p id="formTopicStatus" class="excel-import-status" role="status" aria-live="polite"></p>
     </div>
+    <div class="form-topic-field">
+      <label for="formLessonToggle">Bài học</label>
+      <input type="hidden" name="lesson" id="formLessonValue">
+      <div class="excel-import-topic-picker">
+        <button type="button" id="formLessonToggle" class="excel-import-topic-toggle" aria-expanded="false" aria-controls="formLessonMenu">Từ vựng chung (Chưa phân bài)</button>
+        <div id="formLessonMenu" class="excel-import-topic-menu" hidden>
+          <input id="formLessonSearch" type="search" placeholder="Tìm hoặc nhập bài học mới" autocomplete="off" aria-label="Tìm bài học">
+          <div id="formLessonOptions" class="excel-import-topic-options" role="listbox" aria-label="Bài học hiện có"></div>
+          <button type="button" id="formLessonAdd" class="excel-import-topic-add" hidden></button>
+        </div>
+      </div>
+      <p id="formLessonStatus" class="excel-import-status" role="status" aria-live="polite"></p>
+    </div>
     <label>Tiếng Trung<input name="hz" required lang="zh-CN"></label>
     <label>Pinyin<input name="py"></label>
     <label>Tiếng Việt<input name="vi" required></label>
-    <label>Ví dụ<textarea name="ex" rows="2"></textarea></label>
+    <label>Ví dụ (Chữ Hán)<textarea name="ex" rows="2" lang="zh-CN"></textarea></label>
+    <label>Ví dụ (Pinyin)<input name="ex_py"></label>
+    <label>Ví dụ (Nghĩa tiếng Việt)<input name="ex_vi"></label>
     <div class="row"><button class="primary" id="save" value="ok">Lưu từ</button><button value="no" formnovalidate>Đóng</button></div>
   </form>
 </dialog>

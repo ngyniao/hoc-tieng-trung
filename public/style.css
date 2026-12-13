@@ -16,6 +16,10 @@ li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card)
 li .hz{font-size:1.8rem;min-width:100px}
 li .info{flex:1;min-width:150px}
 li .py{font-size:.85em;color:var(--mute);overflow-wrap:anywhere}
+li .example-info{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin-top:3px;color:var(--mute);font-size:.84em;overflow-wrap:anywhere}
+li .example-label{font-weight:600}
+li .example-hz{color:var(--ink);font-size:1.05em}
+li .example-speak{min-height:28px;padding:2px 8px;line-height:1}
 small,.mute{color:var(--mute)}
 .app-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .app-header h1{margin:0}
@@ -31,16 +35,29 @@ small,.mute{color:var(--mute)}
 .search-field .topic-search{width:100%;height:48px;margin:0;padding:10px 48px 10px 44px}
 .search-icon{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;pointer-events:none}
 .search-clear{position:absolute;right:8px;top:50%;width:36px;height:36px;min-height:36px;padding:0;transform:translateY(-50%);border:0;background:transparent;color:var(--mute);font-size:1rem}
-.section-heading{font-size:1.2rem;margin:12px 0}
+.section-heading-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0}
+.section-heading{font-size:1.2rem;margin:0}
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
 .topic-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.topic-card h2{font-size:1.15rem;margin:0;overflow-wrap:anywhere}
+.lesson-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.topic-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.lesson-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.topic-card h2{font-size:1.15rem;margin:0;overflow-wrap:anywhere;min-width:0}
+.lesson-card h3{font-size:1.05rem;margin:0;overflow-wrap:anywhere;min-width:0}
 .topic-card-stats{margin:0;color:var(--mute)}
+.lesson-card-stats{margin:0;color:var(--mute)}
 .topic-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.lesson-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .topic-card-actions button{flex:1 1 120px}
+.lesson-card-actions button{flex:1 1 120px}
+.topic-manage-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;flex-shrink:0}
+.topic-manage-actions button{min-height:36px;padding:5px 8px;font-size:.85rem}
 .topic-detail-back{margin-top:4px}
+.lesson-breadcrumb{margin:0 0 8px;color:var(--mute);font-size:.92rem;overflow-wrap:anywhere}
 .topic-detail-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px}
 .topic-detail-heading h2{font-size:1.35rem;margin:0}
+.topic-detail-heading .topic-manage-actions{margin-left:auto}
 .topic-detail-tools{align-items:stretch}
 .topic-detail-tools select{min-width:150px}
 #topicHomeEmpty,#detailEmpty{padding:16px;border:1px dashed var(--line);border-radius:8px}
@@ -57,6 +74,12 @@ dialog label{display:block;margin-bottom:10px}
 dialog input,dialog textarea{width:100%}
 #excelImportDialog{width:min(520px,94vw);padding:20px;max-height:90vh;overflow-y:auto}
 #excelImportDialog::backdrop{background:rgba(0,0,0,.45)}
+#topicEditorDialog,#topicDeleteDialog,#lessonEditorDialog,#lessonDeleteDialog{padding:20px;max-height:90vh;overflow-y:auto}
+#topicEditorDialog::backdrop,#topicDeleteDialog::backdrop,#lessonEditorDialog::backdrop,#lessonDeleteDialog::backdrop{background:rgba(0,0,0,.45)}
+#topicEditorDialog h2,#topicDeleteDialog h2,#lessonEditorDialog h2,#lessonDeleteDialog h2{font-size:1.25rem;margin:0 0 14px}
+#topicDeleteDialog select,#lessonDeleteDialog select{display:block;width:100%;margin:6px 0 12px}
+.topic-dialog-actions{justify-content:flex-end;margin-top:12px}
+.topic-dialog-error{min-height:1.5em;margin:6px 0;color:var(--red)}
 #dlg{max-height:90vh;overflow-y:auto}
 #accountDialog{width:min(500px,94vw);padding:20px;max-height:90vh;overflow-y:auto}
 #accountDialog::backdrop{background:rgba(0,0,0,.45)}
