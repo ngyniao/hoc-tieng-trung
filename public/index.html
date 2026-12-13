@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Vở Tập Viết Tiếng Trung</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<main>
+<section id="list">
+  <header class="app-header">
+    <h1>Vở Tập Viết Tiếng Trung</h1>
+    <div class="system-tools">
+      <button id="stats">Thống kê</button>
+      <button id="sync" class="account-header-button" aria-label="Đăng nhập hoặc quản lý đồng bộ">👤 Đăng nhập</button>
+      <button id="backup">Sao lưu</button>
+      <button id="restore">Khôi phục</button>
+      <input type="file" id="rfile" accept=".xlsx" hidden>
+    </div>
+  </header>
+  <div id="topicHome">
+    <div class="learning-actions">
+      <button class="primary" id="due"></button>
+      <div class="secondary-actions">
+        <button id="add">＋ Thêm từ</button>
+        <button id="imp">Nhập Excel</button>
+      </div>
+    </div>
+    <div class="topic-content">
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="search" class="topic-search" placeholder="Tìm chủ đề hoặc chữ Hán, pinyin, nghĩa">
+        <button type="button" id="searchClear" class="search-clear" aria-label="Xóa tìm kiếm" hidden>✕</button>
+      </div>
+      <h2 class="section-heading">Chủ đề / Bài học</h2>
+      <div id="topicCards" class="topic-grid"></div>
+      <p id="topicHomeEmpty" class="mute" hidden></p>
+    </div>
+  </div>
+  <div id="topicDetail" data-topic="" hidden>
+    <div class="row topic-detail-back"><button id="topicBack">← Quay lại danh sách chủ đề</button></div>
+    <div class="topic-detail-heading">
+      <h2 id="topicTitle"></h2>
+      <span id="topicCount" class="mute"></span>
+    </div>
+    <div class="row topic-detail-tools">
+      <select id="mode" aria-label="Kiểu luyện"><option value="write">Tập viết</option><option value="listen">Nghe rồi viết</option><option value="flash">Flashcard</option><option value="choice">Trắc nghiệm nghĩa</option><option value="pinyin">Gõ pinyin</option><option value="speaking">Luyện nói</option></select>
+      <button class="primary" id="topicLearn">Học chủ đề này</button>
+      <button id="topicDetailAdd">＋ Thêm từ</button>
+      <button id="topicDetailImport">Nhập Excel</button>
+    </div>
+    <input id="detailSearch" class="topic-search" placeholder="Tìm chữ Hán, pinyin, nghĩa trong chủ đề này">
+    <ul id="words"></ul>
+    <p id="detailEmpty" class="mute" hidden></p>
+  </div>
+</section>
+
+<section id="study" hidden>
+  <div class="row"><button id="exit">Thoát</button><span id="progress" class="mute"></span></div>
+  <p id="meaning"></p>
+  <div class="row"><button id="eye">👁 Hiện pinyin</button><span id="pinyin" hidden></span><button id="hanziEye">👁 Hiện chữ Hán</button></div>
+  <div class="row"><button id="say">🔊 Nghe từ</button><button id="sayex">🔊 Ví dụ</button></div>
+  <p id="hanziReveal" lang="zh-CN" hidden></p>
+  <div id="slots"></div>
+  <div id="pad"></div>
+  <p id="msg" role="status"></p>
+  <div class="row">
+    <button id="hint">💡 Gợi ý nét</button>
+    <button id="show">Xem cách viết</button>
+    <button id="redo">Viết lại chữ này</button>
+    <button id="next">Bỏ qua</button>
+  </div>
+  <div class="row"><button class="primary" id="again" hidden>Ôn lại các từ còn yếu</button></div>
+</section>
+<section id="practice" hidden><div class="row"><button id="quit">Thoát</button><span id="pprog" class="mute"></span></div><div id="card" style="text-align:center"></div></section>
+</main>
+<dialog id="info"><div id="ibody"></div><form method="dialog"><button>Đóng</button></form></dialog>
+
+<dialog id="accountDialog" aria-labelledby="accountTitle">
+  <div class="account-header">
+    <h2 id="accountTitle">Tài khoản &amp; Đồng bộ</h2>
+    <button type="button" id="accountClose" aria-label="Đóng">✕</button>
+  </div>
+  <p id="accountConfigNotice" class="account-config-notice" hidden></p>
+  <div id="accountAuthView">
+    <div class="account-tabs" role="tablist" aria-label="Tài khoản">
+      <button type="button" id="accountLoginTab" role="tab" aria-selected="true" aria-controls="accountLoginForm">Đăng nhập</button>
+      <button type="button" id="accountRegisterTab" role="tab" aria-selected="false" aria-controls="accountRegisterForm">Đăng ký</button>
+    </div>
+    <form id="accountLoginForm">
+      <label>Email<input id="accountLoginEmail" name="email" type="email" autocomplete="email" required></label>
+      <label>Mật khẩu<input id="accountLoginPassword" name="password" type="password" autocomplete="current-password" required></label>
+      <div class="row account-form-actions">
+        <button type="submit" class="primary" id="accountLoginSubmit">Đăng nhập</button>
+        <button type="button" id="accountForgot">Quên mật khẩu?</button>
+      </div>
+    </form>
+    <form id="accountRegisterForm" hidden>
+      <label>Email<input id="accountRegisterEmail" name="email" type="email" autocomplete="email" required></label>
+      <label>Mật khẩu<input id="accountRegisterPassword" name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label>Xác nhận mật khẩu<input id="accountRegisterConfirm" name="confirm" type="password" autocomplete="new-password" minlength="6" required></label>
+      <button type="submit" class="primary" id="accountRegisterSubmit">Tạo tài khoản</button>
+    </form>
+  </div>
+  <div id="accountLoggedView" hidden>
+    <p>Email: <strong id="accountEmail"></strong></p>
+    <p>Đồng bộ gần nhất: <span id="accountLastSync">Chưa đồng bộ</span></p>
+    <div class="row account-form-actions">
+      <button type="button" class="primary" id="accountSyncNow">🔄 Đồng bộ ngay</button>
+      <button type="button" id="accountSignOut" class="account-signout">🚪 Đăng xuất</button>
+    </div>
+    <div id="accountSignOutChoice" class="account-signout-choice" hidden>
+      <p>Bạn có muốn xóa dữ liệu học tập cục bộ trên thiết bị này sau khi đăng xuất không?</p>
+      <div class="row">
+        <button type="button" id="accountSignOutKeep">Đăng xuất, giữ dữ liệu</button>
+        <button type="button" id="accountSignOutClear" class="account-signout">Đăng xuất và xóa dữ liệu</button>
+        <button type="button" id="accountSignOutCancel">Hủy</button>
+      </div>
+    </div>
+  </div>
+  <p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<dialog id="excelImportDialog" aria-labelledby="excelImportTitle">
+  <div class="excel-import-header">
+    <h2 id="excelImportTitle">Nhập từ vựng từ Excel</h2>
+    <button type="button" id="excelImportClose" aria-label="Đóng">✕</button>
+  </div>
+  <div class="excel-import-field">
+    <label for="excelImportTopicToggle">Chủ đề</label>
+    <div class="excel-import-topic-picker">
+      <button type="button" id="excelImportTopicToggle" class="excel-import-topic-toggle" aria-expanded="false" aria-controls="excelImportTopicMenu">Chọn chủ đề…</button>
+      <div id="excelImportTopicMenu" class="excel-import-topic-menu" hidden>
+        <input id="excelImportTopicSearch" type="search" placeholder="Tìm hoặc nhập chủ đề mới" autocomplete="off" aria-label="Tìm chủ đề">
+        <div id="excelImportTopicOptions" class="excel-import-topic-options" role="listbox" aria-label="Chủ đề hiện có"></div>
+        <button type="button" id="excelImportTopicAdd" class="excel-import-topic-add" hidden></button>
+      </div>
+    </div>
+    <p id="excelImportTopicStatus" class="excel-import-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="row excel-import-actions">
+    <button type="button" id="excelImportTemplate">Tải file mẫu</button>
+    <button type="button" class="primary" id="excelImportChoose">Nhập file Excel</button>
+  </div>
+  <input type="file" id="excelImportFile" accept=".xlsx,.xls,.csv" hidden>
+</dialog>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h1 id="dtitle"></h1>
+    <div class="form-topic-field">
+      <label for="formTopicToggle">Chủ đề</label>
+      <input type="hidden" name="topic" id="formTopicValue">
+      <div class="excel-import-topic-picker">
+        <button type="button" id="formTopicToggle" class="excel-import-topic-toggle" aria-expanded="false" aria-controls="formTopicMenu">Chọn chủ đề…</button>
+        <div id="formTopicMenu" class="excel-import-topic-menu" hidden>
+          <input id="formTopicSearch" type="search" placeholder="Tìm hoặc nhập chủ đề mới" autocomplete="off" aria-label="Tìm chủ đề">
+          <div id="formTopicOptions" class="excel-import-topic-options" role="listbox" aria-label="Chủ đề hiện có"></div>
+          <button type="button" id="formTopicAdd" class="excel-import-topic-add" hidden></button>
+        </div>
+      </div>
+      <p id="formTopicStatus" class="excel-import-status" role="status" aria-live="polite"></p>
+    </div>
+    <label>Tiếng Trung<input name="hz" required lang="zh-CN"></label>
+    <label>Pinyin<input name="py"></label>
+    <label>Tiếng Việt<input name="vi" required></label>
+    <label>Ví dụ<textarea name="ex" rows="2"></textarea></label>
+    <div class="row"><button class="primary" id="save" value="ok">Lưu từ</button><button value="no" formnovalidate>Đóng</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.0/dist/hanzi-writer.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="features.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>
